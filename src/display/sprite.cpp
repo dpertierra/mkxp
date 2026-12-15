@@ -989,6 +989,9 @@ void Sprite::setBlendType(int type)
         case BlendSubstraction :
             p->blendType = BlendSubstraction;
             return;
+        case BlendMax :
+            p->blendType = BlendMax;
+            return;
     }
 }
 
@@ -1342,6 +1345,17 @@ void Sprite::draw()
     TEX::setSmooth(false);
 
     glState.blendMode.pop();
+}
+
+/* Bitmap::drawSprite: draws into the bound framebuffer as the sprite shows on
+ * screen, also while it is hidden (so it can stand in for its own drawing). */
+void Sprite::drawUnlisted()
+{
+    bool shown = visible;
+    visible = true;
+    p->prepare();
+    draw();
+    visible = shown;
 }
 
 void Sprite::onGeometryChange(const Scene::Geometry &geo)

@@ -30,6 +30,7 @@
 
 class Font;
 class ShaderBase;
+class Sprite;
 struct TEXFBO;
 struct SDL_Surface;
 
@@ -234,6 +235,10 @@ public:
     void kglCompressAlpha();
     int kglShadowShaderH(int x1, int x2, int y, bool soft);
     int kglShadowShaderV(int y1, int y2, int x, bool wall, bool soft);
+
+    /* Draws sprite into this bitmap as it shows on screen (pixel 0,0 is the top
+     * left corner of the game screen), with its blend type, also while hidden. */
+    void drawSprite(Sprite &sprite);
 
     // ----------
     

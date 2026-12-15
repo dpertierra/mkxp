@@ -42,6 +42,7 @@
 #include "shader.h"
 #include "filesystem.h"
 #include "font.h"
+#include "sprite.h"
 #include "eventthread.h"
 #include "graphics.h"
 #include "system.h"
@@ -3950,6 +3951,34 @@ void Bitmap::kglCompressAlpha()
         shState->texPool().release(p->gl);
         p->gl = newTex;
     }
+
+    p->onModified();
+}
+
+void Bitmap::drawSprite(Sprite &sprite)
+{
+    guardDisposed();
+    GUARD_MEGA;
+    GUARD_ANIMATED;
+    if (sprite.isDisposed())
+        throw Exception(Exception::RGSSError, "disposed sprite");
+    if (sprite.getBitmap() == this)
+        throw Exception(Exception::MKXPError, "draw_sprite cannot draw a sprite into its own bitmap");
+
+    // ponytail: low-res target only; a high-res one would need the sprite drawn at its scale.
+    if (hasHires())
+        throw Exception(Exception::MKXPError, "draw_sprite is not supported for high-res bitmaps");
+
+    FBO::bind(p->gl.fbo);
+    glState.viewport.pushSet(IntRect(0, 0, p->gl.width, p->gl.height));
+    glState.scissorTest.pushSet(false);
+    glState.blend.pushSet(true);
+
+    sprite.drawUnlisted();
+
+    glState.blend.pop();
+    glState.scissorTest.pop();
+    glState.viewport.pop();
 
     p->onModified();
 }

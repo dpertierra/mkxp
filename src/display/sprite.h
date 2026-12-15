@@ -92,7 +92,10 @@ private:
 	SpritePrivate *p;
 
 	void draw();
+	void drawUnlisted();
 	void onGeometryChange(const Scene::Geometry &);
+
+	friend class Bitmap;
 
 	void releaseResources();
 	const char *klassName() const { return "sprite"; }
