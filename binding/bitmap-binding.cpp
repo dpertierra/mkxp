@@ -25,6 +25,7 @@
 #include "disposable-binding.h"
 #include "exception.h"
 #include "font.h"
+#include "sprite.h"
 #include "sharedstate.h"
 #include "graphics.h"
 
@@ -841,6 +842,20 @@ RB_METHOD_GUARD(bitmapInitializeCopy) {
 }
 RB_METHOD_GUARD_END
 
+RB_METHOD_GUARD(bitmapDrawSprite) {
+    RB_UNUSED_PARAM;
+
+    VALUE spriteObj;
+    rb_get_args(argc, argv, "o", &spriteObj RB_ARG_END);
+
+    Bitmap *b = getPrivateData<Bitmap>(self);
+    Sprite *sprite = getPrivateDataCheck<Sprite>(spriteObj, SpriteType);
+
+    GFX_GUARD_EXC(b->drawSprite(*sprite););
+    return self;
+}
+RB_METHOD_GUARD_END
+
 RB_METHOD_GUARD(bitmapKglInvert) {
     RB_UNUSED_PARAM;
 
@@ -976,6 +991,7 @@ void bitmapBindingInit() {
     
     INIT_PROP_BIND(Bitmap, Font, "font");
 
+    _rb_define_method(klass, "draw_sprite", bitmapDrawSprite);
     _rb_define_method(klass, "_kgl_invert", bitmapKglInvert);
     _rb_define_method(klass, "_kgl_compress_alpha", bitmapKglCompressAlpha);
     _rb_define_method(klass, "_kgl_subtract_rect", bitmapKglSubtractRect);

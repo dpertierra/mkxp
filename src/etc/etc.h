@@ -35,7 +35,12 @@ enum BlendType
 
 	BlendNormal = 0,
 	BlendAddition = 1,
-	BlendSubstraction = 2
+	BlendSubstraction = 2,
+
+	/* Per channel max(source, destination), GL_MAX: colour and alpha (opacity
+	 * included) are compared, not mixed. Two shadows drawn into one bitmap this
+	 * way overlap as dark as the darker one, not darker. */
+	BlendMax = 3
 };
 
 struct Color : public Serializable

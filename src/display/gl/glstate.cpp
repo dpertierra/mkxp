@@ -29,6 +29,10 @@
 
 #include <SDL_rect.h>
 
+#ifndef GL_MAX
+#define GL_MAX 0x8008
+#endif
+
 static void applyBool(GLenum state, bool mode) {
   mode ? gl.Enable(state) : gl.Disable(state);
 }
@@ -91,6 +95,12 @@ void GLBlendMode::apply(const BlendType &value) {
   case BlendSubstraction:
     gl.BlendEquation(GL_FUNC_REVERSE_SUBTRACT);
     gl.BlendFuncSeparate(GL_SRC_ALPHA, GL_ONE, GL_ZERO, GL_ONE);
+    break;
+
+  case BlendMax:
+    /* GL_MAX ignores the blend factors. */
+    gl.BlendEquation(GL_MAX);
+    gl.BlendFuncSeparate(GL_ONE, GL_ONE, GL_ONE, GL_ONE);
     break;
   }
 }

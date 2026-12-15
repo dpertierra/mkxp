@@ -346,6 +346,9 @@ void Plane::setBlendType(int value)
 	case BlendSubstraction :
 		p->blendType = BlendSubstraction;
 		return;
+	case BlendMax :
+		p->blendType = BlendMax;
+		return;
 	}
 }
 
